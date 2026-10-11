@@ -1,0 +1,6 @@
+# Direct dependencies for the current setup and data-loading stage.
+# Add analysis, modelling, and dashboard libraries as their stages begin.
+numpy==2.5.4
+pandas==3.0.6
+openpyxl==3.1.5
+ipykernel==7.4.0

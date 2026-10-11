@@ -1,0 +1,39 @@
+# Customer Insights: Segmentation and Repeat-Purchase Prediction
+
+## Problem statement
+
+An online retailer wants to understand customer purchasing patterns and which existing customers are likely to purchase again within the next 30 days. We will use each eligible customer's purchases from the preceding 90 days to estimate that customer's likelihood of making a purchase during the following 30 days. Customer segments and purchase rankings can support marketing planning, but establishing whether a campaign increases sales requires an experiment or suitable causal data.
+
+The prediction target is purchase within 30 days. A customer who does not purchase in that period has not necessarily left the business permanently.
+
+## Starting prediction design
+
+- One model row represents one eligible customer at one historical prediction cutoff.
+- Eligible customers have at least one valid purchase during the preceding 90 days.
+- Features use only purchases in the 90 days before the cutoff.
+- The label is `1` if the customer purchases in the next 30 days and `0` otherwise, provided the full outcome window is observed.
+- Customer identifiers identify rows and are excluded from model inputs.
+
+## Planned scope
+
+A local Python analysis and ML pipeline, a small SQLite learning component, and a Streamlit dashboard using UCI Online Retail data. Work will progress through framing and setup, data audit, EDA and SQL, customer snapshots and segmentation, prediction models, final evaluation, dashboard, and portfolio packaging.
+
+## Raw data and modelling unit
+
+The raw workbook contains transaction line items. Rows with the same invoice number can describe different products in one order. A customer can have multiple orders. Later, the modelling table will aggregate eligible line items into one customer row per prediction cutoff.
+
+## Current status
+
+Stage 2: data audit. Python 3.12.5 and a project `.venv` are present. The original workbook is stored locally, and the learner loaded it with pandas and inspected its first five rows. The initial observation is 541,909 rows and 8 columns. No cleaning decisions or models have been completed. See [the setup guide](docs/setup.md) for environment and loading steps.
+
+## Data source and attribution
+
+- Dataset: [UCI Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail).
+- Source file: the original `Online Retail.xlsx`, kept unchanged in `data/raw/`.
+- Attribution: Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33.
+- License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), as listed by UCI.
+- Local download/extraction date: 11 October 2026.
+- Workbook SHA-256 checksum: `43465A06F2CCF7C8B5BD2892BC7DEFB52F97487934FE93B16AE4C3936424676D`.
+- Published dataset metadata is a starting reference. The learner confirmed the loaded shape and first five rows; the full data-quality audit is next.
+
+See [progress](docs/progress.md), [learning notes](docs/learning_log.md), and [initial design decisions](docs/decisions.md).
