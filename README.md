@@ -24,7 +24,7 @@ The raw workbook contains transaction line items. Rows with the same invoice num
 
 ## Current status
 
-Stage 2: data audit. Python 3.12.5 and a project `.venv` are present. The original workbook is stored locally, and the learner loaded it with pandas and inspected its first five rows. The initial observation is 541,909 rows and 8 columns. No cleaning decisions or models have been completed. See [the setup guide](docs/setup.md) for environment and loading steps.
+The notebook now builds one customer snapshot for each of three cutoffs: 1 July (training), 1 September (validation), and 1 November 2011 (final test). Each snapshot uses the previous 90 days for purchase features and the next 30 days for its binary purchase label. Its saved checks show 1,969 July customers (617 positive labels), 1,923 September customers (728 positive labels), and 2,461 November customers (1,056 positive labels). These are cohort counts, not model results. The data audit and final cleaning policy remain incomplete; no segmentation or model has been trained. See [progress](docs/progress.md) for the next task and [the setup guide](docs/setup.md) for environment and loading steps.
 
 ## Data source and attribution
 

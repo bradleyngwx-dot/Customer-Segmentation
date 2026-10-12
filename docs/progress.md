@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-Stage 2 - Data audit and cleaning.
+Three cutoff-aware customer snapshots are in the notebook. The data audit is still incomplete, so the valid-purchase filter is a working rule rather than a final cleaning policy.
 
 ## Completed
 
@@ -21,11 +21,17 @@ Stage 2 - Data audit and cleaning.
 - Verified the local workbook SHA-256 and recorded it in README.md.
 - Identified raw rows as order item lines using the repeated invoice number in the first five rows.
 - Corrected requirements.txt to match the direct first-stage packages present in `.venv`; a full install check remains to be run in the learner's terminal.
+- In the notebook, counted missing customer IDs, cancellation lines, non-positive quantities and non-positive prices; applied the provisional valid-purchase conditions.
+- Set a 1 September 2011 cutoff and filtered valid purchases to the preceding 90 days.
+- Aggregated each customer's history into latest purchase date, distinct invoice count, and total positive purchase value; converted latest purchase date to recency in calendar days.
+- Built a reusable snapshot function with past-only 90-day features and a separate 30-day binary outcome window.
+- Created July training, September validation, and November final-test snapshots. Saved notebook checks show unique customer rows, recency ranges of 1-90 days, and both label classes in all three periods.
+- Saved cohort sizes and positive-label counts: July 1,969 / 617; September 1,923 / 728; November 2,461 / 1,056. Final-test labels have not been used to select a model.
 
 ## Next task
 
-Continue the learner-led data audit: count missing CustomerID rows, compute their share of all line items, and explain why they cannot be assigned to known customers for modelling. Later audit cancellations, non-positive quantities/prices, dates, duplicate-looking lines, and unusual entries before writing cleaning rules. Run `python -m pip check` from `.venv` when convenient to verify the installed packages.
+Manually check one customer's feature values and label against source lines, then begin understandable RFM groups using recency, distinct order frequency, and positive purchase value. After that, fit simple purchase-prediction baselines on July and compare them on September. Keep November outcomes out of model selection. Finish the remaining data audit before reporting final results. The raw workbook is present locally in `data/raw/` and is ignored by Git; verify the active notebook kernel before rerunning from a fresh session.
 
 ## Not started
 
-Cleaning decisions, SQL analysis, feature implementation, segmentation, model training, evaluation, and dashboard.
+Remaining data audit (date parsing/coverage, missing descriptions, duplicate-looking lines, unusual entries), documented final cleaning decisions, SQL analysis, segmentation, model training, evaluation, and dashboard.
