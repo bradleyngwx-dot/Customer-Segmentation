@@ -24,7 +24,7 @@ The raw workbook contains transaction line items. Rows with the same invoice num
 
 ## Current status
 
-The notebook now builds one customer snapshot for each of three cutoffs: 1 July (training), 1 September (validation), and 1 November 2011 (final test). Each snapshot uses the previous 90 days for purchase features and the next 30 days for its binary purchase label. Its saved checks show 1,969 July customers (617 positive labels), 1,923 September customers (728 positive labels), and 2,461 November customers (1,056 positive labels). These are cohort counts, not model results. The data audit and final cleaning policy remain incomplete; no segmentation or model has been trained. See [progress](docs/progress.md) for the next task and [the setup guide](docs/setup.md) for environment and loading steps.
+The notebook now builds one customer snapshot for each of three cutoffs: 1 July (training), 1 September (validation), and 1 November 2011 (final test). Each snapshot uses the previous 90 days for purchase features and the next 30 days for its binary purchase label. Its saved checks show 1,969 July customers (617 positive labels), 1,923 September customers (728 positive labels), and 2,461 November customers (1,056 positive labels). The notebook also creates rule-based RFM customer groups using July score boundaries and compares their repurchase rates in July and September. The data audit and final cleaning policy remain incomplete; no clustering or prediction model has been trained. See [progress](docs/progress.md) for the next task and [the setup guide](docs/setup.md) for environment and loading steps.
 
 ## Data source and attribution
 
