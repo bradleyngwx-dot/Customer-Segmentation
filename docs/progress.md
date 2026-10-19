@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-Three cutoff-aware customer snapshots and rule-based RFM profiles are in the notebook. The data audit is still incomplete, so the valid-purchase filter is a working rule rather than a final cleaning policy.
+Three cutoff-aware customer snapshots, rule-based RFM profiles, and a K=3 K-means experiment are in the notebook. July-fitted preprocessing and cluster centres have been applied to September, with similar customer profiles and repurchase-rate ordering. Original customer snapshots have been exported to local CSVs. The next stage is supervised repurchase prediction; the data audit and final cleaning policy remain incomplete. See [the current handoff](handoff.md) for results, learning preferences, and open issues.
 
 ## Completed
 
@@ -31,11 +31,15 @@ Three cutoff-aware customer snapshots and rule-based RFM profiles are in the not
 - Created July recency, order-frequency, and monetary score groups using July boundaries; checked score coverage and profile counts.
 - Applied the same score boundaries to September and compared profile sizes and 30-day repurchase rates. The recent, frequent, high-spending profile (`333`) was above the overall rate in both snapshots.
 - Identified customer 18102 as July's highest spender (61,322.14 across 12 invoices) and inspected some of that customer's purchase lines.
+- Applied log1p to frequency and spending, standardised July's three RFM measurements, plotted an elbow curve, and fitted an initial K=3 K-means model.
+- Applied July's scaler and cluster centres to September; corrected a preprocessing mismatch that had incorrectly logged September recency.
+- Compared original RFM profiles and observed 30-day repurchase rates across July and September. The recent repeat, higher-spending group remained above each month's overall rate.
+- Checked local original-value CSV exports: July 1,969 rows, September 1,923 rows, and November 2,461 rows, each with the intended five-column schema.
 
 ## Next task
 
-Reconcile customer 18102's July total and invoice count against all valid purchase lines in the July lookback. The notebook's current `history_df` uses the September cutoff, and its displayed `.head(20)` does not complete that check. Also move or remove the `profile_counts` reference that appears before its assignment so the notebook can run in order. Finish the remaining data audit and document the cleaning policy. Then try K-means as an optional comparison with the existing RFM groups, or move to simple purchase-prediction baselines trained on July and compared on September. Keep November outcomes out of model selection. The raw workbook is present locally in `data/raw/` and is ignored by Git; verify the active notebook kernel before rerunning from a fresh session.
+Save the executed CSV export code in the source notebook, then checkpoint the segmentation work. Initialise the currently empty prediction notebook as a valid notebook, load July and September snapshots, and establish a supervised prediction baseline before logistic regression. Keep November outcomes out of model selection. Before finalising the project, fix the early `profile_counts` reference, correct the final interpretation's cluster-3 typo to cluster 2, complete the remaining data audit and customer 18102 reconciliation, and document the final cleaning policy. The raw workbook and processed CSVs are local and ignored by Git; preserve the generation code and verify the notebook kernel when rerunning. See [handoff](handoff.md) for details.
 
 ## Not started
 
-Remaining data audit (date parsing/coverage, missing descriptions, duplicate-looking lines, unusual entries), documented final cleaning decisions, SQL analysis, K-means clustering, model training, evaluation, and dashboard.
+Remaining data audit (date parsing/coverage, missing descriptions, duplicate-looking lines, unusual entries), documented final cleaning decisions, SQL analysis, supervised prediction models and final evaluation, and dashboard.
