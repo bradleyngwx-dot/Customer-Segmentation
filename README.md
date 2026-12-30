@@ -28,13 +28,18 @@ The notebook builds one customer snapshot for each of three cutoffs: 1 July (tra
 
 
 ## Testing
+Checking for Temporal Leakage
+After building the models and obtaining my initial findings, I asked myself, how can I verify these results? Before moving on to model evaluation, I first checked whether any future purchasing information had inadvertently been used to calculate historical customer features.
 
-After obtaining the models, and the findings, how can I verify the results? Before moving onto evaluating the models, I made sure to first verify that the data used to train the models have no temporal leakages.
+I developed nine automated pytest cases covering the following areas:
+- Historical and outcome boundaries — Verified that customer features were calculated using only the previous 90 days of purchases and that repurchase labels reflected the following 30 days.
+- Future-data removal invariance — Verified that removing all transactions on or after the prediction cutoff left historical RFM features and customer eligibility unchanged, while repurchase labels changed as expected.
+- Customer aggregation — Verified that purchase frequency counted distinct invoices and that spending was aggregated correctly for each customer.
 
-Tests for temporal leakage include:
-Mutation testing: After the first run of mutation testings, where I included leaked historical boundaries, outcome boundaries and future spending, the test cases were able to detect the temporal leakage. After removing the leaked features, the mutation tests were run again and all tests passed.
+### How effective were these tests?
+To verify that my tests could actually detect temporal leakage, I conducted several rounds of mutation testing by deliberately introducing errors into temporary copies of the original function. These included incorrect date boundaries, changes to the observation windows and the use of future transactions to calculate RFM features.
 
-Future-data removal invariance: Verified that removing all transactions on or after the prediction cutoff left historical RFM features and customer eligibility unchanged, while repurchase labels changed as expected. Validated the automated pytest test through mutation testing, successfully detecting all three deliberately introduced leakage scenarios involving recency, frequency and monetary value.
+The tests detected all deliberately introduced errors across the three rounds of mutation testing. All nine test cases subsequently passed against the original implementation.
 
 ## Data source and attribution
 
