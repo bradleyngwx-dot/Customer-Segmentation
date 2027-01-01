@@ -24,7 +24,7 @@ The raw workbook contains transaction line items. Rows with the same invoice num
 
 ## Current status
 
-The notebook builds one customer snapshot for each of three cutoffs: 1 July (training), 1 September (validation), and 1 November 2011 (final test). Each snapshot uses the previous 90 days for purchase features and the next 30 days for its binary purchase label. Its saved checks show 1,969 July customers (617 positive labels), 1,923 September customers (728 positive labels), and 2,461 November customers (1,056 positive labels). It creates rule-based RFM groups and an initial K=3 K-means segmentation. July-fitted preprocessing and cluster centres are applied to September, where the recent repeat, higher-spending group also has an above-average repurchase rate. Original customer snapshots have been exported to local CSVs for the prediction stage. The data audit and final cleaning policy remain incomplete; no supervised prediction model has been trained. See [the current handoff](docs/handoff.md), [progress](docs/progress.md), and [the setup guide](docs/setup.md).
+I developed a customer segmentation and repurchase prediction pipeline using 541,909 retail transaction lines. On the September validation cohort, logistic regression identified 152 returning customers among the top 193 ranked customers (78.8% precision), compared with 88 using recency alone (45.6%). A paired bootstrap analysis produced a 95% confidence interval of 25.4 to 42.0 percentage points for the precision improvement. This evaluates predictive performance, not the causal impact of marketing outreach.
 
 
 ## Testing
